@@ -1,0 +1,23 @@
+[
+  {
+    "id": 0,
+    "title": "See you in Paris",
+    "category": "short story",
+    "genre": "Romance",
+    "wordcount": 1000,
+    "description": "A global love story"
+
+
+  },
+  
+  {
+    "id": 1,
+    "title": "See you Next week",
+    "category": "short story",
+    "genre": "Romance",
+    "wordcount": 1000,
+    "description": "A global love story"
+
+
+  }
+]

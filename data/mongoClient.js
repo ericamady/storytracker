@@ -16,7 +16,7 @@ await database.command({ping: 1});
 console.log(`Connect to MongoDB database: ${databaseName}`)
 }
 
-export function getItemsCollection(){
+export function getTrackersCollection(){
 if(!database){
     throw new Error("MongoDB is not connected yet.")
 }

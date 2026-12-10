@@ -1,49 +1,49 @@
 import { ObjectId } from "mongodb";
-import { getItemsCollection } from "../data/mongoClient.js";   
+import { getTrackersCollection } from "../data/mongoClient.js";   
 
-export async function checkItem(req, res, next, value){
+export async function checkTracker(req, res, next, value){
 try{
 const {id} = req.params;
 if(!ObjectId.isValid(id)){
     return res.status(400).json({
         status:"fail",
-        message:"Invalid item ID",
+        message:"Invalid tracker ID",
     });
 }
-const item = await getItemsCollection().findOne({
+const tracker = await getTrackersCollection().findOne({
     _id: new ObjectId(id),
 });
-if(!item){
+if(!tracker){
     return res.status(404).json({
         status:"fail",
-        message:"Item not found!",
+        message:"tracker not found!",
     })
 }
 
-req.item = item;
+req.tracker = tracker;
 next();
 
 }catch(error){
     next(error);
     }
 }
-export function validateItemBody(req, res, next){
+export function validateTrackerBody(req, res, next){
     const isCreate = req.method === "POST";
-    const {name, category, price} = req.body;
+    const {title, category, genre, wordcount} = req.body;
 
-    if(isCreate && (!name || !category || price === undefined)){
+    if(isCreate && (!title || !category || !genre || wordcount === undefined)){
         return res.status(400).json({
             status:"fail",
-            message:"name, category and price are required", 
+            message:"title, category and word count are required", 
             });
         }
 
-        if(price !== undefined){
-            const numericPrice = Number(price);
-            if (Number.isNaN(numericPrice)|| numericPrice < 0){
+        if(wordcount !== undefined){
+            const numericWordCount = Number(wordcount);
+            if (Number.isNaN(numericWordCount)|| numericWordCount < 0){
                 return res.status(400).json({
             status:"fail",
-            message:"Price must be a non-negative number.", 
+            message:"Word count must be a non-negative number.", 
             });
             }
         }

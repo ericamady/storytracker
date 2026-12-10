@@ -2,7 +2,7 @@ import express from "express";
 import fs from "node:fs/promises"
 import path from "node:path";
 import {fileURLToPath} from "node:url";
-import { items } from "../data/itemStore.js";
+import { trackers } from "../data/trackerStore.js";
 import { fillTemplate } from "../module/fillTemplate.js";
 
 const router= express.Router();
@@ -20,7 +20,7 @@ router.get("/", async(req, res, next)=>{
             path.join(pageRoot, "public","templates", "card.html"), "utf8"
         );
        
-        const cardHtml = items.map(item => fillTemplate(cardTemplate, item)).join("");
+        const cardHtml = trackers.map(tracker => fillTemplate(cardTemplate, tracker)).join("");
         const mainPage = indexTemplate.replace(
             /\{\{PRODUCT_CARDS\}\}/g,
             cardHtml
@@ -32,7 +32,7 @@ router.get("/", async(req, res, next)=>{
 });
 
 //product page
-router.get("/item", async (req, res, next)=>{
+router.get("/tracker", async (req, res, next)=>{
     try{
     const rawId = req.query.id;
     if(rawId === undefined){
@@ -41,15 +41,15 @@ router.get("/item", async (req, res, next)=>{
 
     //convert to a number
     const id = Number(rawId);
-    const item = items.find(item => item.id === id);
-    if (!item){
-        return res.status(404).send("<h1>Item not found</h1>");
+    const tracker = trackers.find(tracker => tracker.id === id);
+    if (!tracker){
+        return res.status(404).send("<h1>Tracker not found</h1>");
 
     }
-     const itemDetail = await fs.readFile(
-             path.join(pageRoot, "public","templates", "itemDetail.html"), "utf8"
+     const trackerDetail = await fs.readFile(
+             path.join(pageRoot, "public","templates", "trackerDetail.html"), "utf8"
         );
-const detailPage = fillTemplate(itemDetail, item)
+const detailPage = fillTemplate(trackerDetail, tracker)
 return res.status(200).type("html").send(detailPage);
     }catch(error){
         next(error)

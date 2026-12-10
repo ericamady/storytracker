@@ -1,6 +1,6 @@
 import express from "express";
 import morgan from "morgan";
-import itemRouter from "./routes/itemRoutes.js";
+import trackerRouter from "./routes/trackerRoutes.js";
 import pageRouter from "./routes/pageRoutes.js";
 import requestLogger from "./middleware/requestLogger.js";
 import errorHandler from "./middleware/errorHandler.js";
@@ -17,7 +17,7 @@ app.use(morgan("dev"));
 //CORS
 app.use(
   cors({
-    origin: "http://localhost:3000",
+    origin: "http://localhost:4200",
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
   })
@@ -31,11 +31,11 @@ app.use(express.static("public"));
 app.use("/", pageRouter);
 
 //Product API
-app.use("/api/v1/items", itemRouter);
+app.use("/api/v1/trackers", trackerRouter);
 
 app.get("/api", (req,res)=>{
     res.status(200)
-    .json({status:"success", message:"Item API is running"});
+    .json({status:"success", message:"Tracker API is running"});
 })
 //404 handler
 app.use((req,res)=>{

@@ -1,5 +1,6 @@
 import app from "./app.js"
 import { connectDatabase } from "./data/mongoClient.js";
+
 const PORT = 3000;
 
 async function startServer(){

@@ -70,3 +70,39 @@
     at IncomingMessage.emit (node:events:514:28)
     at endReadableNT (node:internal/streams/readable:1764:12)
 
+[2026-12-06T08:49:10.502Z] - POST /api/v1/trackers - Status: 400 - Error: SyntaxError: Unexpected token '"', ""\n  {\n  "... is not valid JSON
+    at JSON.parse (<anonymous>)
+    at createStrictSyntaxError (C:\Users\web20\Desktop\Coastline\Fall 2026 FHSU\INF 656\Midterm\node_modules\body-parser\lib\types\json.js:137:10)
+    at parse (C:\Users\web20\Desktop\Coastline\Fall 2026 FHSU\INF 656\Midterm\node_modules\body-parser\lib\types\json.js:86:15)
+    at C:\Users\web20\Desktop\Coastline\Fall 2026 FHSU\INF 656\Midterm\node_modules\body-parser\lib\read.js:162:18
+    at AsyncResource.runInAsyncScope (node:async_hooks:227:14)
+    at invokeCallback (C:\Users\web20\Desktop\Coastline\Fall 2026 FHSU\INF 656\Midterm\node_modules\raw-body\index.js:238:16)
+    at done (C:\Users\web20\Desktop\Coastline\Fall 2026 FHSU\INF 656\Midterm\node_modules\raw-body\index.js:227:7)
+    at IncomingMessage.onEnd (C:\Users\web20\Desktop\Coastline\Fall 2026 FHSU\INF 656\Midterm\node_modules\raw-body\index.js:287:7)
+    at IncomingMessage.emit (node:events:514:28)
+    at endReadableNT (node:internal/streams/readable:1965:12)
+
+[2026-12-06T08:49:26.764Z] - POST /api/v1/trackers - Status: 400 - Error: SyntaxError: Unexpected token '"', ""\n  {\n  "... is not valid JSON
+    at JSON.parse (<anonymous>)
+    at createStrictSyntaxError (C:\Users\web20\Desktop\Coastline\Fall 2026 FHSU\INF 656\Midterm\node_modules\body-parser\lib\types\json.js:137:10)
+    at parse (C:\Users\web20\Desktop\Coastline\Fall 2026 FHSU\INF 656\Midterm\node_modules\body-parser\lib\types\json.js:86:15)
+    at C:\Users\web20\Desktop\Coastline\Fall 2026 FHSU\INF 656\Midterm\node_modules\body-parser\lib\read.js:162:18
+    at AsyncResource.runInAsyncScope (node:async_hooks:227:14)
+    at invokeCallback (C:\Users\web20\Desktop\Coastline\Fall 2026 FHSU\INF 656\Midterm\node_modules\raw-body\index.js:238:16)
+    at done (C:\Users\web20\Desktop\Coastline\Fall 2026 FHSU\INF 656\Midterm\node_modules\raw-body\index.js:227:7)
+    at IncomingMessage.onEnd (C:\Users\web20\Desktop\Coastline\Fall 2026 FHSU\INF 656\Midterm\node_modules\raw-body\index.js:287:7)
+    at IncomingMessage.emit (node:events:514:28)
+    at endReadableNT (node:internal/streams/readable:1965:12)
+
+[2026-12-06T08:49:39.605Z] - POST /api/v1/trackers - Status: 400 - Error: SyntaxError: Unexpected token '"', ""\n  {\n  "... is not valid JSON
+    at JSON.parse (<anonymous>)
+    at createStrictSyntaxError (C:\Users\web20\Desktop\Coastline\Fall 2026 FHSU\INF 656\Midterm\node_modules\body-parser\lib\types\json.js:137:10)
+    at parse (C:\Users\web20\Desktop\Coastline\Fall 2026 FHSU\INF 656\Midterm\node_modules\body-parser\lib\types\json.js:86:15)
+    at C:\Users\web20\Desktop\Coastline\Fall 2026 FHSU\INF 656\Midterm\node_modules\body-parser\lib\read.js:162:18
+    at AsyncResource.runInAsyncScope (node:async_hooks:227:14)
+    at invokeCallback (C:\Users\web20\Desktop\Coastline\Fall 2026 FHSU\INF 656\Midterm\node_modules\raw-body\index.js:238:16)
+    at done (C:\Users\web20\Desktop\Coastline\Fall 2026 FHSU\INF 656\Midterm\node_modules\raw-body\index.js:227:7)
+    at IncomingMessage.onEnd (C:\Users\web20\Desktop\Coastline\Fall 2026 FHSU\INF 656\Midterm\node_modules\raw-body\index.js:287:7)
+    at IncomingMessage.emit (node:events:514:28)
+    at endReadableNT (node:internal/streams/readable:1965:12)
+
