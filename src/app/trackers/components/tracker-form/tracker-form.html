@@ -1,0 +1,105 @@
+<section class = "form-section" aria-labelledby="form-heading">
+    <div class=" section-heading">
+        <h2 class="form-heading">{{trackerToEdit ? 'Edit Tracker' : 'Add a story tracker'}}</h2>
+@if(trackerToEdit){
+    <p>Update the fields and save your changes</p>
+}@else{
+    <p>Enter story tracker details. The database created the product ID.</p>
+}
+</div>
+<form 
+[formGroup] ="trackerForm"
+(ngSubmit) ="saveTracker()"
+(input) ="clearMessage()"
+(change)="clearMessage()"
+novalidate
+ >
+ <div class="form-grid">
+    <div class="form-field">
+        <label for="title">
+            Story Title<span class= "required-label">Required</span> </label>
+    <input type="text" id=" title" formControlName="title" autocomplete="off"/>
+    @if(
+        trackerForm.controls.title.touched && trackerForm.controls.title.hasError('required')
+        ){
+            <small class="filed.error">Enter a product title.</small>
+    }
+   
+    </div>
+        <div class="form-field">
+        <label for="category">
+            Story Type<span class= "required-label">Required</span> </label>
+    <input type="text" id=" category" formControlName="category" autocomplete="off"/>
+    @if(
+        trackerForm.controls.category.touched && trackerForm.controls.category.hasError('required')
+        ){
+            <small class="filed.error">Enter a story type ( ex: novel, short story).</small>
+    }
+   
+    </div>
+        <div class="form-field">
+        <label for="genre">
+            Genre<span class= "required-label">Required</span> </label>
+    <input type="text" id=" genre" formControlName="genre" autocomplete="off"/>
+    @if(
+        trackerForm.controls.genre.touched && trackerForm.controls.genre.hasError('required')
+        ){
+            <small class="filed.error">Enter a genre.</small>
+    }
+   
+    </div>
+        <div class="form-field">
+        <label for="wordcount">
+            Story word count</label>
+    <input type="number" id=" wordcount" min="0" formControlName="wordcount" autocomplete="off"/>
+    @if(
+        trackerForm.controls.wordcount.touched && trackerForm.controls.wordcount.hasError('min')
+        ){
+            <small class="filed.error">Word count must be greater than 0.</small>
+    }
+
+    </div>
+        <div class="form-field fullwidth">
+        <label for="description">
+            Description<span class= "required-label">Required</span> </label>
+    <input type="text" id=" description" formControlName="description" rows = "3" autocomplete="off"/>
+    @if(
+        trackerForm.controls.description.touched && trackerForm.controls.description.hasError('required')
+        ){
+            <small class="filed.error">Enter story summary.</small>
+    }
+    
+    </div>
+        <div class="form-field">
+        <label for="submittedto">
+            Submitted to<span class= "required-label">Required</span> </label>
+    <input type="text" id=" submittedto" formControlName="submittedto" autocomplete="off"/>
+    @if(
+        trackerForm.controls.submittedto.touched && trackerForm.controls.submittedto.hasError('required')
+        ){
+            <small class="filed.error">Enter story market.</small>
+    }
+    
+    </div>
+       <div class="checkbox-field">
+           <input type="checkbox" id=" accepted" formControlName="accepted" />
+       <span> Story accepted</span>
+    </div>
+ </div>
+    @if(errorMessage()){
+        <p class="form-message error-message" role="alert">{{errorMessage()}}</p>
+    }
+     @if(successMessage()){
+        <p class="form-message success-message" role="status">{{successMessage()}}</p>
+    }
+
+    <div class="form-actions">
+        <button class="primary button" type="submit" [disabled]="isSaving()">
+        {{isSaving() ? 'Saving...' : trackerToEdit ? 'Save changes' : 'Add story tracker'}}
+   </button>
+   @if(trackerToEdit){
+    <button class ="palin-button" type="button" [disabled] = "isSaving()" (click)="cancelEdit()">Cancel edit</button>
+   }
+   </div>
+</form>
+</section>

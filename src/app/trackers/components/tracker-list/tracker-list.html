@@ -1,0 +1,70 @@
+<section class="tracker-section" aria-labelledby="tracker-heading">
+    <div class ="section-heading list-heading">
+        <div>
+            <h2 class="tracker-heading">Story Trackers</h2>
+            <p>Choose edit on a card to load its values into the form</p>
+        </div>
+        <div class="list-actions">
+        <span class="count-badge">
+            {{trackers.length}} {{trackers.length === 1 ? 'tracker':'trackers'}}
+        </span> 
+        <button class="secondary-button" type="button" [disabled]="isLoading" (click)="refreshRequested.emit()">{{isLoading ? 'Loading...' : 'Refresh Trackers'}}</button>
+    </div>
+    </div>
+
+    @if(isLoading && trackers.length === 0){
+    <section class="message-card">
+        <span class="spinner">
+            <p>Loading Trackers...</p>
+        </span>
+    </section>
+}@else if(errorMessage){
+    <section class="message-card error-card" role="alert">
+        <h2>could not load trackers</h2>
+        <p>{{errorMessage}}</p>
+        <button class="text-button" 
+        type="button" 
+        (click)="refreshRequested.emit()">Try Again</button>
+    </section>
+}@else if(trackers.length === 0){
+     <section class="message-card">
+     <h2> No Trackers yet</h2>
+        <p>The API responded successfully, but its tracker collection is empty.</p>
+      
+     </section>
+} 
+@else{
+    <section aria-labelledby="trackers-heading">
+        <div class="section-heading">
+            <h2 class=" trackers-heading">Trackers</h2>
+            <span class="count-badge">
+                {{trackers.length}} 
+                {{trackers.length === 1 ? 'tracker': 'trackers'}}
+            </span>
+        </div>
+        <div class=" tracker-grid">
+            @for(tracker of trackers; track tracker._id){
+            <article class="tracker-card">
+                <div class=" tracker-topline">
+                    <span class="submission-status" [ngClass]="{'rejected':tracker.accepted === false
+                        }">
+                    {{tracker.accepted === false ? 'Rejected' : 'Accepted'}}
+                </span>
+
+              <h3>{{tracker.title}}</h3>
+              <p class="category">{{tracker.category}}</p>
+            @if(tracker.description){
+                <p class="description">{{tracker.description}}</p>
+            }
+            <p class="wordcount">{{tracker.wordcount}}</p>
+            <p class="id-line">ID:<code>{{tracker._id}}</code></p>
+            <button class="edit-button" type="button" (click)="editRequested.emit(tracker)">Edit Tracker</button>
+        </div>
+            </article>
+        }
+        </div>
+
+    </section>
+}
+
+</section>

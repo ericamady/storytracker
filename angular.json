@@ -62,12 +62,13 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
-          "configurations": {
+                     "configurations": {
             "production": {
               "buildTarget": "storytracker:build:production"
             },
             "development": {
-              "buildTarget": "storytracker:build:development"
+              "buildTarget": "storytracker:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

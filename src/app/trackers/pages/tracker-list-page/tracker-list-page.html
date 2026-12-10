@@ -1,0 +1,20 @@
+<section class="page-heading">
+    <p class="eyebrow">Tracker Management</p>
+    <p class="intro">Browse trackers, view details, make changes, or remove an item.</p>
+
+</section>
+
+@if(successMessage()){
+    <p class="notice success-notice" role="status">{{successMessage()}}</p>
+}
+@if(deleteErrorMessage()){
+    <p class="notice error-notice" role="alert">{{deleteErrorMessage()}}</p>
+}
+<app-tracker-list
+[trackers]="tracker()"
+[isLoading]="isLoading()"
+[errorMessage]="errorMessage()"
+[deletingId]="deletingId()"
+(refreshRequested)="loadTracker()"
+(deleteRequested)="deleteTracker($event)"
+/>
